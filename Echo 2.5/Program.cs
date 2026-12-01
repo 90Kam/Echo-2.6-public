@@ -13,26 +13,13 @@ internal class Program
         IWebDriver webDriver = null;
         while (webDriver == null)
         {
-            //Console.WriteLine("Na której przeglądarce chcesz pracować?\r\n                Google Chrome - wpisz '1'\r\n                Mozilla Firefox - wpisz '2'");
-            //string text = Console.ReadLine();
             Console.WriteLine("Podaj liczbę frachtów do odświeżenia: ");
             num = int.Parse(Console.ReadLine());
             Console.WriteLine("Podaj czas co jaki ma się odświeżać każdy fracht (ms): ");
             millisecondsTimeout = int.Parse(Console.ReadLine());
-            //if (text == "1")
-            //{
+
                 webDriver = new ChromeDriver();
-                //Console.WriteLine("Wybrana przeglądarka: Google Chrome");
-            //}
-            //else if (text == "2")
-            //{
-            //    webDriver = new FirefoxDriver();
-            //    Console.WriteLine("Wybrana przeglądarka: Mozilla Firefox");
-            //}
-            //else
-            //{
-            //    Console.WriteLine("Nie wybrano przeglądarki. Spróbuj ponownie");
-            //}
+
         }
         webDriver.Navigate().GoToUrl("https://auth.platform.trans.eu/accounts/login?login_challenge=6718dfa6b2be49409600c3acb63342a2");
         webDriver.Manage().Window.Maximize();
@@ -78,15 +65,10 @@ internal class Program
                     try
                     {
                         Thread.Sleep(millisecondsTimeout);
-                        ///html/body/div[1]/div/div/div/div[1]/article/div[2]/div/div/div[2]/div/table[2]/tbody/tr[1]/td[9]/div/div/div[3]/a/svg/path
-                        //string xpathToFind = $"/html/body/div[1]/div/div/div/div[1]/article/div[2]/div/div/div[2]/div/table[2]/tbody/tr[{i}]/td[9]/div/div/div[3]/a";
-                        //string xpathToFind = $"//*[@id='app']/div/div/div/div[1]/div[1]/article/div[2]/div/div/div[2]/div/table[2]/tbody/tr[{i}]/td[9]/div/div/div[3]";
                         string xpathToFind = $"#app > div > div > div > div.qIODY8rrX08nnWOcOFtA._74j0h0_a_e._74j0h0_a_c > article > div._oh8n8d_j_b > div > div > div._76fc3h_b_a > div > table._76fc3h_b_c > tbody > tr:nth-child({i}) > td:nth-child(9) > div > div > div:nth-child(2) > a ";
-                        //string xpathToFind = $"/html/body/div[1]/div/div/div/div[1]/article/div[2]/div/div/div[2]/div/table[2]/tbody/tr[{i}]/td[9]/div/div/div[3]/a/svg";
-                        //string xpathToFind = $"/html/body/div[1]/div/div/div/div[1]/article/div[2]/div/div/div[2]/div/table[2]/tbody/tr[{i}]/td[9]/div/div/div[3]/div/a";
+
                         IWebElement webElement3 = webDriver.FindElement(By.CssSelector(xpathToFind));
                         Thread.Sleep(millisecondsTimeout);
-                        //Thread.Sleep(1000);
                         webElement3.Click();
                         flag = true;
                         Console.WriteLine("Odświeżono fracht nr: " + (i));
@@ -101,8 +83,6 @@ internal class Program
                         try
                         {
                             Thread.Sleep(1000);
-                            
-                            //IWebElement webElement4 = webDriver.FindElement(By.CssSelector("div#app>div>div>div>div:nth-of-type(9)>div>div>div>div>button>span"));
                             IWebElement webElement4 = webDriver.FindElement(By.XPath("/html/body/div[1]/div/div/div/div[10]/div[1]/div/div/div[1]/button"));
                             Thread.Sleep(1000);
                             webElement4.Click();
